@@ -28,8 +28,8 @@ Crear una tabla simple para registrar las órdenes de compra de muestra. Contien
 
 -----------------------------------------------------------------------------------
 
-			
-			CREATE TABLE PURCHASEORDER 
+			             
+			CREATE TABLE PURCHASEORDER_EXT
                         (
 			    ID  NUMBER,
 			    DOC XMLTYPE
@@ -38,13 +38,53 @@ Crear una tabla simple para registrar las órdenes de compra de muestra. Contien
 
 -----------------------------------------------------------------------------------
 
-2. Puede utilizar el método de tabla externa para cargar los documentos XML en su tabla. O si sus documentos XML son más pequeños, incluso puede usar las instrucciones "insertar en" para insertar los documentos en su tabla.
+2. Para documentos XML más pequeños, incluso puede usar las instrucciones "insert into" para insertar los documentos en su tabla.
 
 -----------------------------------------------------------------------------------
 
-
-
 		INSERT INTO PURCHASEORDER VALUES (
+		    3,
+		    '<PurchaseOrder>
+				    <Reference>ROY-1PDT</Reference>
+				    <Requestor>H. Roy 1</Requestor>
+				    <User>ROY-1</User>
+				    <CostCenter>H1</CostCenter>
+				    <ShippingInstructions>
+					<name>H. Roy 1</name>
+					<Address>
+					    <street>1 Nil Rd, Building 1</street>
+					    <city>SFO-1</city>
+					    <state>CA</state>
+					    <zipCode>99236</zipCode>
+					    <country>USA</country>
+					</Address>
+				    </ShippingInstructions>
+				    <SpecialInstructions>Overnight</SpecialInstructions>
+				    <LineItems>
+					<LineItem ItemNumber="1">
+					    <Part Description="Monitor" UnitPrice="350">1</Part>
+					    <Quantity>1</Quantity>
+					</LineItem>
+					<LineItem ItemNumber="2">
+					    <Part Description="Headphone" UnitPrice="550">1</Part>
+					    <Quantity>1</Quantity>
+					</LineItem>
+					<LineItem ItemNumber="3">
+					    <Part Description="Speaker" UnitPrice="750">1</Part>
+					    <Quantity>1</Quantity>
+					</LineItem>
+				    </LineItems>
+				</PurchaseOrder>'
+		);
+
+
+
+-----------------------------------------------------------------------------------
+
+3. Puede utilizar el método de tabla externa para cargar los documentos XML en su tabla. O si sus documentos XML son más pequeños, incluso puede usar las instrucciones "insertar en" para insertar los documentos en su tabla.
+
+-----------------------------------------------------------------------------------
+		INSERT INTO PURCHASEORDER_ECT VALUES (
 		    3,
 		    '<PurchaseOrder>
 				    <Reference>ROY-1PDT</Reference>
