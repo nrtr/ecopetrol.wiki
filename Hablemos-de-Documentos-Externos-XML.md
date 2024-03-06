@@ -149,7 +149,7 @@ Ahora crearemos una vista XMLType persistente y luego ejecutaremos XQuery sobre 
 
 ------------------------------------------------------------------------------------
 
-                  SELECT
+                SELECT
                 V.OBJECT_VALUE.GETCLOBVAL()
                 FROM
                 V_DEPARTMENTS_XML V;
@@ -163,14 +163,17 @@ Buscar un departamento llamado "Administración".
 
 ------------------------------------------------------------------------------------
 
-SELECT
-    T.GETCLOBVAL()
-FROM
-    V_DEPARTMENTS_XML D,
-    XMLTABLE ( 'for $r in /Department[Name="Administration"]
-                return $r'
-        PASSING OBJECT_VALUE
-    )  T;
+
+
+
+                  SELECT
+                    T.GETCLOBVAL()
+                  FROM
+                   V_DEPARTMENTS_XML D,
+                    XMLTABLE ( 'for $r in /Department[Name="Administration"]
+                         return $r'
+                     PASSING OBJECT_VALUE
+                      )  T;
 
 ------------------------------------------------------------------------------------
 
