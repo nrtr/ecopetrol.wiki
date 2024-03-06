@@ -10,3 +10,4 @@ Al integrar nuevos tipos de datos, cargas de trabajo y paradigmas como caracter�
 También obtienes sinergia entre estas capacidades. Por ejemplo, al admitir algoritmos de aprendizaje automático y datos espaciales en la misma base de datos, puede realizar fácilmente análisis predictivos de datos espaciales. Haciendo que sea mucho más fácil y rápido desarrollar aplicaciones basadas en datos.
 
 [Hablemos-de-Documentos-Externos](https://github.com/nrtr/ecopetrol/wiki/Hablemos-de-Documentos-Externos)
+
