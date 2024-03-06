@@ -110,7 +110,9 @@ Ahora crearemos una vista XMLType persistente y luego ejecutaremos XQuery sobre 
 
 
 ------------------------------------------------------------------------------------
-                CREATE OR REPLACE VIEW V_DEPARTMENTS_XML OF XMLTYPE 
+
+
+		CREATE OR REPLACE VIEW V_DEPARTMENTS_XML OF XMLTYPE 
 		WITH OBJECT ID 
 		( 
 		    XMLCAST(XMLQUERY('/Department/Name' PASSING OBJECT_VALUE
@@ -143,53 +145,52 @@ Ahora crearemos una vista XMLType persistente y luego ejecutaremos XQuery sobre 
 
 ------------------------------------------------------------------------------------
 
-5. Insertaremos un documento JSON den la tabla PURCHASE_ORDER.
+5. Ahora revisar que tiene la Vista  
+
+------------------------------------------------------------------------------------
+
+                  SELECT
+                V.OBJECT_VALUE.GETCLOBVAL()
+                FROM
+                V_DEPARTMENTS_XML V;
+
+------------------------------------------------------------------------------------
 
 
-                  INSERT INTO purchase_order
-                  VALUES (
-                    SYS_GUID(),
-                    to_date('05-MAY-2020'),
-                    '{"PONumber"             : 10001,
-                      "Reference"            : "SBELL-20141017",
-                      "Requestor"            : "Sarah Bell",
-                      "User"                 : "SBELL",
-                      "CostCenter"           : "A50",
-                      "ShippingInstructions" : {"name"    : "Sarah Bell",
-                      "Address" : {"street"  : "200 Sporting Green",
-                      "city"    : "South San Francisco",
-                      "state"   : "CA",
-                      "zipCode" : 99236,
-                      "country" : "United States of America"},
-                      "Phone"   : "983-555-6509"},
-                      "Special Instructions" : "Courier",
-                      "LineItems"            : [{"ItemNumber" : 1,
-                      "Part"       : {"Description" : "Making the Grade",
-                      "UnitPrice"   : 20,
-                      "UPCCode"     : 27616867759},
-                      "Quantity"   : 8.0},
-                      {"ItemNumber" : 2,
-                      "Part"       : {"Description" : "Nixon",
-                                                  "UnitPrice"   : 19.95,
-                                                  "UPCCode"     : 717951002396},
-                                                   "Quantity"   : 5},
-                                                  {"ItemNumber" : 3,
-                            "Part"       : {"Description" : "Eric Clapton: Best Of 1981-1999",
-                                                 "UnitPrice"   : 19.95,
-                                                 "UPCCode"     : 75993851120},
-                                                   "Quantity"   : 5.0}
-                                                  ]}');
+5. Consulta sobre vistas XMLType
 
+Buscar un departamento llamado "Administración".
 
-5. Ahora recomiendo corromper el JSON anterior e Insertar el documento JSON que no cumple con la estrutura den la tabla PURCHASE_ORDER.
+------------------------------------------------------------------------------------
+
+SELECT
+    T.GETCLOBVAL()
+FROM
+    V_DEPARTMENTS_XML D,
+    XMLTABLE ( 'for $r in /Department[Name="Administration"]
+                return $r'
+        PASSING OBJECT_VALUE
+    )  T;
+
+------------------------------------------------------------------------------------
 
 
 
-                        Corromper el archivo JSON
+5. O busquemos la ubicación del departamento de Marketing.
 
 
-5. Tambien insertar el docuemnto JSON anterior tabla externa PURCHASE_EXT.
+------------------------------------------------------------------------------------
 
+           SELECT
+                 T.GETCLOBVAL()
+            FROM
+               V_DEPARTMENTS_XML D,
+               XMLTABLE ( 'for $r in /Department[Name="Marketing"]
+                     return $r/Location'
+                    PASSING OBJECT_VALUE
+                 )   T;
+
+------------------------------------------------------------------------------------
 
 
 
