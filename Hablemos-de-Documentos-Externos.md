@@ -38,9 +38,9 @@ Primero trabajaremos con Archivo JSON
 ------------------------------------------------------------------------------------
 
 
-CREATE TABLE PURCHASE_EXT(
-JSON_DOCUMENT CLOB
-)
+CREATE TABLE PURCHASE_EXT
+(JSON_DOCUMENT CLOB)
+
 
 ------------------------------------------------------------------------------------
 
