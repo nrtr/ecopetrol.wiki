@@ -18,7 +18,7 @@ Las capacidades JSON de Oracle se centran en brindar soporte completo para el de
 
 Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato de texto simple, relativamente fácil de leer e inspeccionar a simple vista. A nivel de sintaxis, lo que comienza a diferenciar a JSON de otros formatos son los caracteres utilizados para separar los datos, que se limitan principalmente a apóstrofes ', corchetes (), [], {}, dos puntos: y comas.
 
-Este listado ilustra cómo se ve una carga útil JSON:
+## Ejercicio 
 
 1. Crearemos un directorio que apuntará a la ubicación donde se almacena el archivo de volcado JSON. Para crear directorios utilice el comando CREATE DIRECTORY de la base de datos. Al utilizar CREATE DIRECTORY, especifica la ruta como ruta relativa para el nuevo directorio.
 
