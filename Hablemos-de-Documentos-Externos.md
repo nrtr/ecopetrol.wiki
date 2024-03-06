@@ -61,7 +61,7 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 ------------------------------------------------------------------------------------
 
 
-                 CREATE TABLE PURCHASE_EXT(
+                             CREATE TABLE PURCHASE_EXT(
                               JSON_DOCUMENT CLOB
                               )
                               ORGANIZATION EXTERNAL(
