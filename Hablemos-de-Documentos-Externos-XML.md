@@ -20,7 +20,6 @@ Crear una tabla simple para registrar las órdenes de compra de muestra. Contien
 
 -----------------------------------------------------------------------------------
 
-
 			CREATE TABLE purchaseorder
 			(
 			    id  NUMBER,
@@ -30,11 +29,11 @@ Crear una tabla simple para registrar las órdenes de compra de muestra. Contien
 -----------------------------------------------------------------------------------
 
 			
-			CREATE TABLE PURCHASEORDER (
+			CREATE TABLE PURCHASEORDER 
+                        (
 			    ID  NUMBER,
 			    DOC XMLTYPE
-                            ) XMLTYPE DOC STORE AS BINARY XML;
-
+                         ) XMLTYPE DOC STORE AS BINARY XML;
 
 
 -----------------------------------------------------------------------------------
