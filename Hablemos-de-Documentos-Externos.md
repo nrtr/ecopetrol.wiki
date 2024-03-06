@@ -1,4 +1,7 @@
+Primero trabajaremos con Archivo JSON
+
 **json**
+
 
 1. Crear directorios utilice el comando CREATE DIRECTORY de la base de datos. Al utilizar CREATE DIRECTORY, especifica la ruta como ruta relativa para el nuevo directorio.
 
