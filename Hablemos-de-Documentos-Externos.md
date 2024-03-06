@@ -120,3 +120,8 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
                                                  "UPCCode"     : 75993851120},
                                                    "Quantity"   : 5.0}
                                                   ]}');
+
+
+5. Ahora recomiendo corromper el JSON anterior e Insertar el documento JSON que no cumple con la estrutura den la tabla PURCHASE_ORDER.
+
+   
