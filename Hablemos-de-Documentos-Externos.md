@@ -4,16 +4,21 @@ Primero trabajaremos con Archivo JSON
 
 1. Crearemos un directorio que apuntará a la ubicación donde se almacena el archivo de volcado JSON. Para crear directorios utilice el comando CREATE DIRECTORY de la base de datos. Al utilizar CREATE DIRECTORY, especifica la ruta como ruta relativa para el nuevo directorio.
 
-
+-----------------------------------------------------------------------------------
 ### _CREATE DIRECTORY staging AS 'stage';_
+-----------------------------------------------------------------------------------
 
 2. Listar los archivos en la ruta como ruta relativa :
 
+------------------------------------------------------------------------------------
 ### _SELECT * FROM DBMS_CLOUD.LIST_FILES('STAGING');_
+
+------------------------------------------------------------------------------------
+
 
 3. Esta declaración crea una tabla muy simple, PURCHASE_ORDER. La tabla tiene una columna PO_DOCUMENT de tipo CLOB. La restricción IS JSON se aplica a la columna PO_DOCUMENT, lo que garantiza que la columna solo pueda almacenar documentos JSON bien formados. En Oracle no existe un tipo de datos JSON dedicado. Los documentos JSON se almacenan en la base de datos utilizando tipos de datos estándar de Oracle como VARCHAR2, CLOB y BLOB. Para garantizar que el contenido de la columna sean datos JSON válidos, se proporciona una nueva restricción IS JSON que se puede aplicar a una columna. Esta restricción devuelve VERDADERO si el contenido de la columna está bien formado, JSON válido y FALSO en caso contrario. Esta primera declaración en este módulo crea una tabla que se utilizará para contener documentos JSON.
 
-
+------------------------------------------------------------------------------------
 ### _create table PURCHASE_ORDER_
 ### _(_
 ### _ID RAW(16) NOT NULL,_
@@ -21,5 +26,5 @@ Primero trabajaremos con Archivo JSON
 ### _PO_DOCUMENT CLOB CHECK (PO_DOCUMENT IS JSON)_
 ### _)_
 ### _/_
-
+------------------------------------------------------------------------------------
 
