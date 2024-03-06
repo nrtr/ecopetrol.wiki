@@ -43,13 +43,13 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 ------------------------------------------------------------------------------------
 
 
-                   ### _create table PURCHASE_ORDER_
-### _(_
-### _ID RAW(16) NOT NULL,_
-### _DATE_LOADED  TIMESTAMP(6) WITH TIME ZONE,_
-### _PO_DOCUMENT CLOB CHECK (PO_DOCUMENT IS JSON)_
-### _)_
-### _/_
+              create table PURCHASE_ORDER
+              (
+               ID RAW(16) NOT NULL,
+               DATE_LOADED  TIMESTAMP(6) WITH TIME ZONE,
+               PO_DOCUMENT CLOB CHECK (PO_DOCUMENT IS JSON)
+              )
+              /
 
 
 ------------------------------------------------------------------------------------
