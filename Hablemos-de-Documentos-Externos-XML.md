@@ -110,7 +110,7 @@ Ahora crearemos una vista XMLType persistente y luego ejecutaremos XQuery sobre 
 
 
 ------------------------------------------------------------------------------------
- CREATE OR REPLACE VIEW V_DEPARTMENTS_XML OF XMLTYPE 
+                CREATE OR REPLACE VIEW V_DEPARTMENTS_XML OF XMLTYPE 
 		WITH OBJECT ID 
 		( 
 		    XMLCAST(XMLQUERY('/Department/Name' PASSING OBJECT_VALUE
