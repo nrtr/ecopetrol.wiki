@@ -38,7 +38,6 @@ Primero trabajaremos con Archivo JSON
 ------------------------------------------------------------------------------------
 
 
-
 CREATE TABLE PURCHASE_EXT(
 JSON_DOCUMENT CLOB
 )
@@ -60,6 +59,5 @@ LOCATION (
 )
 PARALLEL
 REJECT LIMIT UNLIMITED
-
 ------------------------------------------------------------------------------------
 
