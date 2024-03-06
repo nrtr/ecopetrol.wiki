@@ -27,13 +27,13 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 1. Crearemos un directorio que apuntará a la ubicación donde se almacena el archivo de volcado JSON. Para crear directorios utilice el comando CREATE DIRECTORY de la base de datos. Al utilizar CREATE DIRECTORY, especifica la ruta como ruta relativa para el nuevo directorio.
 
 -----------------------------------------------------------------------------------
-                               _CREATE DIRECTORY staging AS 'stage';_
+                               CREATE DIRECTORY staging AS 'stage';
 -----------------------------------------------------------------------------------
 
 2. Listar los archivos en la ruta como ruta relativa :
 
 ------------------------------------------------------------------------------------
-                              _SELECT * FROM DBMS_CLOUD.LIST_FILES('STAGING');_
+                              SELECT * FROM DBMS_CLOUD.LIST_FILES('STAGING');
 
 ------------------------------------------------------------------------------------
 
@@ -43,7 +43,7 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 ------------------------------------------------------------------------------------
 
 
-### _create table PURCHASE_ORDER_
+                   ### _create table PURCHASE_ORDER_
 ### _(_
 ### _ID RAW(16) NOT NULL,_
 ### _DATE_LOADED  TIMESTAMP(6) WITH TIME ZONE,_
