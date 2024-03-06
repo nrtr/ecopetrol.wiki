@@ -13,6 +13,37 @@ El soporte para el lenguaje XQuery se proporciona a través de una implementaci�
 Ejercicio 
 ***
 ***
+1 Crear una tabla con columna XMLType
+
+Crear una tabla simple para registrar las órdenes de compra de muestra. Contiene una columna numérica para el ID de compra y una columna XMLType para los detalles de la compra.
+
+
+-----------------------------------------------------------------------------------
+
+
+			CREATE TABLE purchaseorder
+			(
+			    id  NUMBER,
+			    doc XMLTYPE
+			);
+
+-----------------------------------------------------------------------------------
+
+			
+			CREATE TABLE PURCHASEORDER (
+			    ID  NUMBER,
+			    DOC XMLTYPE
+                            ) XMLTYPE DOC STORE AS BINARY XML;
+
+
+
+-----------------------------------------------------------------------------------
+
+
+
+
+
+
 
 
 
@@ -22,7 +53,8 @@ Crear vistas de tipo XML. Generaremos contenido XML a partir de datos relacional
 
 Departamentos
 
------------------------------------------------------------------------------------
+---------------------------------------------------------
+--------------------------
 
                                               CREATE TABLE DEPARTMENTS 
                                               (
