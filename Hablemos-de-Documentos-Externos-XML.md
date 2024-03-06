@@ -19,7 +19,7 @@ Departamentos
 
 -----------------------------------------------------------------------------------
 
-                                            CREATE TABLE DEPARTMENTS 
+                                              CREATE TABLE DEPARTMENTS 
                                               (
 					       DEPARTMENT_ID   NUMBER(4),
 					       DEPARTMENT_NAME VARCHAR2(30),
@@ -32,14 +32,14 @@ Departamentos
 
 
 
-					CREATE TABLE LOCATIONS (
+                                            CREATE TABLE LOCATIONS (
 					    LOCATION_ID    NUMBER(4),
 					    STREET_ADDRESS VARCHAR2(40),
 					    POSTAL_CODE    VARCHAR2(12),
 					    CITY           VARCHAR2(30),
 					    STATE_PROVINCE VARCHAR2(25),
 					    COUNTRY_ID     CHAR(2)
-					);
+					    );
 
 
 -----------------------------------------------------------------------------------
@@ -179,7 +179,7 @@ Buscar un departamento llamado "Administración".
 
 
 
-5. O busquemos la ubicación del departamento de Marketing.
+5. Ahora buscar la ubicación del departamento de Marketing.
 
 
 ------------------------------------------------------------------------------------
@@ -195,41 +195,5 @@ Buscar un departamento llamado "Administración".
 
 ------------------------------------------------------------------------------------
 
-
-
-              INSERT INTO PURCHASE_EXT
-             VALUES (         
-             '{"PONumber"             : 10001,
-               "Reference"            : "SBELL-20141017",
-               "Requestor"            : "Sarah Bell",
-               "User"                 : "SBELL",
-               "CostCenter"           : "A50",
-               "ShippingInstructions" : {"name"    : "Sarah Bell",
-               "Address" : {"street"  : "200 Sporting Green",
-               "city"    : "South San Francisco",
-               "state"   : "CA",
-               "zipCode" : 99236,
-               "country" : "United States of America"},
-               "Phone"   : "983-555-6509"},
-               "Special Instructions" : "Courier",
-               "LineItems"            : [{"ItemNumber" : 1,
-               "Part"       : {"Description" : "Making the Grade",
-               "UnitPrice"   : 20,
-               "UPCCode"     : 27616867759},
-               "Quantity"   : 8.0},
-               {"ItemNumber" : 2,
-               "Part"       : {"Description" : "Nixon",
-                                           "UnitPrice"   : 19.95,
-                                           "UPCCode"     : 717951002396},
-                                            "Quantity"   : 5},
-                                           {"ItemNumber" : 3,
-                     "Part"       : {"Description" : "Eric Clapton: Best Of 1981-1999",
-                                          "UnitPrice"   : 19.95,
-                                          "UPCCode"     : 75993851120},
-                                            "Quantity"   : 5.0}
-                                           ]}');
-
-
-                          
-   
+ 
 ***
