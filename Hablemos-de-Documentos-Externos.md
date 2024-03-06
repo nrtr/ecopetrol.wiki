@@ -7,4 +7,8 @@ Primero trabajaremos con Archivo JSON
 
 _CREATE DIRECTORY staging AS 'stage';_
 
+2. Listar los archivos en la ruta como ruta relativa 
+
+_SELECT * FROM DBMS_CLOUD.LIST_FILES('STAGING');_
+
 
