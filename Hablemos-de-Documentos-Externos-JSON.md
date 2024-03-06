@@ -18,7 +18,11 @@ Las capacidades JSON de Oracle se centran en brindar soporte completo para el de
 
 Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato de texto simple, relativamente fácil de leer e inspeccionar a simple vista. A nivel de sintaxis, lo que comienza a diferenciar a JSON de otros formatos son los caracteres utilizados para separar los datos, que se limitan principalmente a apóstrofes ', corchetes (), [], {}, dos puntos: y comas.
 
-## # ### Ejercicio 
+
+
+***
+***
+Ejercicio 
 ***
 ***
 
@@ -169,3 +173,4 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 
                           
    
+***
