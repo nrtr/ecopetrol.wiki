@@ -68,19 +68,38 @@ Departamentos
 ------------------------------------------------------------------------------------
 
 
-3. Esta declaración crea una tabla muy simple, PURCHASE_ORDER. La tabla tiene una columna PO_DOCUMENT de tipo CLOB. La restricción IS JSON se aplica a la columna PO_DOCUMENT, lo que garantiza que la columna solo pueda almacenar documentos JSON bien formados. En Oracle no existe un tipo de datos JSON dedicado. Los documentos JSON se almacenan en la base de datos utilizando tipos de datos estándar de Oracle como VARCHAR2, CLOB y BLOB. Para garantizar que el contenido de la columna sean datos JSON válidos, se proporciona una nueva restricción IS JSON que se puede aplicar a una columna. Esta restricción devuelve VERDADERO si el contenido de la columna está bien formado, JSON válido y FALSO en caso contrario. Esta primera declaración en este módulo crea una tabla que se utilizará para contener documentos JSON.
+3. Generar datos XML
+
+Esta consulta transformará datos relacionales en datos XML.
+
+
 
 ------------------------------------------------------------------------------------
 
-
-              create table PURCHASE_ORDER
-              (
-               ID RAW(16) NOT NULL,
-               DATE_LOADED  TIMESTAMP(6) WITH TIME ZONE,
-               PO_DOCUMENT CLOB CHECK (PO_DOCUMENT IS JSON)
-              )
-              /
-
+		SELECT
+		    XMLELEMENT(
+		        "Department",
+		        XMLATTRIBUTES(
+		            D.DEPARTMENT_ID AS "DepartmentId"
+		        ),
+		        XMLELEMENT(
+		            "Name",
+		            D.DEPARTMENT_NAME
+		        ),
+		        XMLELEMENT(
+		            "Location",
+		            XMLFOREST(STREET_ADDRESS AS "Address",
+		            CITY AS "City",
+		            STATE_PROVINCE AS "State",
+		            POSTAL_CODE AS "Zip",
+		            COUNTRY_ID AS "Country")
+		        )
+		    ).GETCLOBVAL()
+		FROM
+		    DEPARTMENTS D,
+		    LOCATIONS   L
+		WHERE
+                D.LOCATION_ID = L.LOCATION_ID;
 
 ------------------------------------------------------------------------------------
 
