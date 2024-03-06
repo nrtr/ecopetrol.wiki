@@ -1,6 +1,11 @@
-Primero trabajaremos con Archivo XML
+Segundo trabajaremos con Archivo XML
 
 # **XML**
+
+Esta práctica de laboratorio utilizará el Taller SQL en Acciones de base de datos desde la página Procesamiento autónomo de transacciones. Aquí exploraremos XQuery para consultar contenido XML almacenado en Oracle XML DB. Es una de las principales formas de interactuar con datos XML en Oracle XML DB. Es el lenguaje W3C diseñado para consultar y actualizar datos XML.
+
+El soporte para el lenguaje XQuery se proporciona a través de una implementación nativa de funciones SQL/XML: XMLQuery, XMLTable, XMLExists y XMLCast. Estas funciones SQL/XML están definidas por el estándar SQL/XML como una interfaz general entre los lenguajes SQL y XQuery.
+
 
 
 ***
