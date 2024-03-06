@@ -104,34 +104,44 @@ Esta consulta transformará datos relacionales en datos XML.
 ------------------------------------------------------------------------------------
 
 
-4. Esta declaración crea una tabla externa simple que puede leer documentos JSON desde un archivo de volcado generado por una base de datos típica de estilo No-SQL. En este caso, los documentos están contenidos en el archivo PurchaseOrders.dmp. El objeto del directorio SQL ORDER_ENTRY apunta a la carpeta que contiene el archivo de volcado y también apunta a la carpeta de seguimiento de la base de datos que contendrá los archivos "de registro" o "malos" generados cuando se procesa la tabla.
+4. Crear vistas XMLType
+
+Ahora crearemos una vista XMLType persistente y luego ejecutaremos XQuery sobre ella.
 
 
 ------------------------------------------------------------------------------------
+ CREATE OR REPLACE VIEW V_DEPARTMENTS_XML OF XMLTYPE 
+		WITH OBJECT ID 
+		( 
+		    XMLCAST(XMLQUERY('/Department/Name' PASSING OBJECT_VALUE
+		    RETURNING CONTENT) AS VARCHAR2(30)) 
+		) 
+		AS
+		SELECT
+		    XMLELEMENT(
+		        "Department",
+		        XMLATTRIBUTES(
+		            D.DEPARTMENT_ID AS "DepartmentId"
+		        ),
+		        XMLELEMENT(
+		            "Name",
+		            D.DEPARTMENT_NAME
+		        ),
+		        XMLELEMENT(
+		            "Location",
+		            XMLFOREST(STREET_ADDRESS AS "Address",
+		            CITY AS "City",
+		            STATE_PROVINCE AS "State",
+		            POSTAL_CODE AS "Zip",
+		            COUNTRY_ID AS "Country"))
+		    )
+		FROM
+		    DEPARTMENTS D,
+		    LOCATIONS   L
+		WHERE
+                       D.LOCATION_ID = L.LOCATION_ID;
 
-
-                             CREATE TABLE PURCHASE_EXT(
-                              JSON_DOCUMENT CLOB
-                              )
-                              ORGANIZATION EXTERNAL(
-                              TYPE ORACLE_LOADER
-                              DEFAULT DIRECTORY ORDER_ENTRY
-                              ACCESS PARAMETERS (
-                              RECORDS DELIMITED BY 0x'0A'
-                              DISABLE_DIRECTORY_LINK_CHECK  
-                              BADFILE ORDER_ENTRY: 'PURCHASE_EXT.bad'
-                              LOGFILE ORDER_ENTRY: 'PURCHASE_EXT.log'
-                              FIELDS(
-                              JSON_DOCUMENT CHAR(5000)
-                              )
-                              )
-                              LOCATION (
-                               ORDER_ENTRY:'PurchaseOrders.dmp'
-                              )
-                              )
-                              PARALLEL
-                              REJECT LIMIT UNLIMITED
-
+------------------------------------------------------------------------------------
 
 5. Insertaremos un documento JSON den la tabla PURCHASE_ORDER.
 
