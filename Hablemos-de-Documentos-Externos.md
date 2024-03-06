@@ -124,4 +124,48 @@ Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato
 
 5. Ahora recomiendo corromper el JSON anterior e Insertar el documento JSON que no cumple con la estrutura den la tabla PURCHASE_ORDER.
 
+
+
+                        Corromper el archivo JSON
+
+
+5. Tambien insertar el docuemnto JSON anterior tabla externa PURCHASE_EXT.
+
+
+
+
+              INSERT INTO PURCHASE_EXT
+             VALUES (         
+             '{"PONumber"             : 10001,
+               "Reference"            : "SBELL-20141017",
+               "Requestor"            : "Sarah Bell",
+               "User"                 : "SBELL",
+               "CostCenter"           : "A50",
+               "ShippingInstructions" : {"name"    : "Sarah Bell",
+               "Address" : {"street"  : "200 Sporting Green",
+               "city"    : "South San Francisco",
+               "state"   : "CA",
+               "zipCode" : 99236,
+               "country" : "United States of America"},
+               "Phone"   : "983-555-6509"},
+               "Special Instructions" : "Courier",
+               "LineItems"            : [{"ItemNumber" : 1,
+               "Part"       : {"Description" : "Making the Grade",
+               "UnitPrice"   : 20,
+               "UPCCode"     : 27616867759},
+               "Quantity"   : 8.0},
+               {"ItemNumber" : 2,
+               "Part"       : {"Description" : "Nixon",
+                                           "UnitPrice"   : 19.95,
+                                           "UPCCode"     : 717951002396},
+                                            "Quantity"   : 5},
+                                           {"ItemNumber" : 3,
+                     "Part"       : {"Description" : "Eric Clapton: Best Of 1981-1999",
+                                          "UnitPrice"   : 19.95,
+                                          "UPCCode"     : 75993851120},
+                                            "Quantity"   : 5.0}
+                                           ]}');
+
+
+                          
    
