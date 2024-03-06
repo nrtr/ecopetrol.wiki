@@ -49,20 +49,21 @@ Departamentos
 
 ------------------------------------------------------------------------------------
 
-					insert into departments values (10, 'Administration', 200, 1100);
-					insert into departments values (20, 'Human Resources', 203, 1200);
-					insert into departments values (30, 'Shipping', 121, 1300);
-					insert into departments values (40, 'Purchasing', 114, 1400);
-					insert into departments values (50, 'Marketing', 201, 1500);
+					
+				insert into departments values (10, 'Administration', 200, 1100);
+				insert into departments values (20, 'Human Resources', 203, 1200);
+				insert into departments values (30, 'Shipping', 121, 1300);
+				insert into departments values (40, 'Purchasing', 114, 1400);
+				insert into departments values (50, 'Marketing', 201, 1500);
 
 ------------------------------------------------------------------------------------
 					
-					insert into locations values (1100, '1291 Abc', '94061', 'Redwood City', 'CA', 'US');
-					insert into locations values (1200, '1292 Abc', '94061', 'Redwood City', 'CA', 'US');
-					insert into locations values (1300, '1293 Abc', '94061', 'Redwood City', 'CA', 'US');
-					insert into locations values (1400, '1294 Abc', '94061', 'Redwood City', 'CA', 'US');
-					insert into locations values (1500, '1295 Abc', '94061', 'Redwood City', 'CA', 'US');
-
+					
+				insert into locations values (1100, '1291 Abc', '94061', 'Redwood City', 'CA', 'US');
+				insert into locations values (1200, '1292 Abc', '94061', 'Redwood City', 'CA', 'US');
+				insert into locations values (1300, '1293 Abc', '94061', 'Redwood City', 'CA', 'US');
+				insert into locations values (1400, '1294 Abc', '94061', 'Redwood City', 'CA', 'US');
+				insert into locations values (1500, '1295 Abc', '94061', 'Redwood City', 'CA', 'US');
 
 ------------------------------------------------------------------------------------
 
