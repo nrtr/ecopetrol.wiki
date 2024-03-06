@@ -2,23 +2,6 @@ Primero trabajaremos con Archivo XML
 
 # **XML**
 
-JSON con base de datos Oracle
-
-Los datos JSON se pueden utilizar en bases de datos Oracle de manera similar. A diferencia de los datos relacionales, se pueden almacenar, indexar y consultar sin necesidad de un esquema que defina los datos. Oracle Database admite JSON de forma nativa con funciones de bases de datos relacionales, incluidas transacciones, indexación, consultas declarativas y vistas.
-
-Es probable que queramos enviar y recibir documentos JSON hacia y desde nuestra base de datos, y almacenarlos en tablas. Oracle Database tiene una gran cantidad de funciones que facilitan esta tarea.
-
-La base de datos Oracle proporciona una implementación integral de SQL, tanto para análisis como para procesamiento por lotes. Se puede acceder directamente al JSON contenido en la base de datos Oracle a través de SQL, sin necesidad de convertirlo a un formato intermediario. Las colecciones JSON se pueden unir a otras colecciones JSON o a tablas relacionales mediante consultas SQL estándar.
-
-Almacenamiento y gestión de documentos JSON
-
-Los documentos JSON se pueden almacenar utilizando una columna VARCHAR2, CLOB o BLOB. Una restricción IS JSON SQL garantiza que la columna contenga solo documentos JSON válidos, lo que permite que la base de datos comprenda que la columna se está utilizando como contenedor para documentos JSON.
-
-Las capacidades JSON de Oracle se centran en brindar soporte completo para el desarrollo sin esquemas y el almacenamiento basado en documentos. Los desarrolladores son libres de cambiar la estructura de sus documentos JSON según sea necesario. Con la incorporación de compatibilidad con JSON, Oracle Database ofrece el mismo grado de flexibilidad que un almacén de documentos NoSQL JSON.
-
-Lo primero que hay que tener en cuenta sobre JSON es que sigue siendo un formato de texto simple, relativamente fácil de leer e inspeccionar a simple vista. A nivel de sintaxis, lo que comienza a diferenciar a JSON de otros formatos son los caracteres utilizados para separar los datos, que se limitan principalmente a apóstrofes ', corchetes (), [], {}, dos puntos: y comas.
-
-
 
 ***
 ***
@@ -28,10 +11,20 @@ Ejercicio
 
 
 
-1. Crearemos un directorio que apuntará a la ubicación donde se almacena el archivo de volcado JSON. Para crear directorios utilice el comando CREATE DIRECTORY de la base de datos. Al utilizar CREATE DIRECTORY, especifica la ruta como ruta relativa para el nuevo directorio.
+Crear vistas de tipo XML. Generaremos contenido XML a partir de datos relacionales. En muchos sentidos, será útil. Por ejemplo, puede enviar datos de tablas relacionales como respuesta a la solicitud de una aplicación en formato XML. Veamos cómo lograrlo.
+
+1. crearemos dos tablas relacionales y luego las rellenaremos con algunos datos de muestra.
+
+Departamentos
 
 -----------------------------------------------------------------------------------
-                               CREATE DIRECTORY staging AS 'stage';
+                                              CREATE TABLE DEPARTMENTS 
+                                               (
+					       DEPARTMENT_ID   NUMBER(4),
+					       DEPARTMENT_NAME VARCHAR2(30),
+					       MANAGER_ID      NUMBER(6),
+					       LOCATION_ID     NUMBER(4)
+                                               );
 -----------------------------------------------------------------------------------
 
 2. Listar los archivos en la ruta como ruta relativa :
